@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationary Waves &amp; Resonances - Interactive Lesson</title>
+    <!-- Tailwind CSS for modern, responsive layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax Configuration for rendering LaTeX-style equations -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .task-box {
+            border-left: 4px solid #8b5cf6;
+            background: #f5f3ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+            border: 1px solid #e2e8f0;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-purple-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-200 to-indigo-400">
+                Stationary Waves
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Nodes &amp; Antinodes</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Boundary Conditions</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Harmonic Series</span>
+                <span class="bg-purple-950 text-purple-300 border border-purple-800/50 px-3 py-1 rounded-full text-sm font-semibold">Resonance Tubes</span>
+            </div>
+            <div class="bg-purple-950/40 p-6 rounded-xl border border-purple-900/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1">IB / AQA / OCR / EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-purple-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Explain the formation of stationary (standing) waves from the superposition of travelling waves.</li>
+                    <li>Identify the properties of standing waves, including nodes, antinodes, amplitude variations, and phase relationships.</li>
+                    <li>Derive and apply standing wave conditions for stretched strings and open/closed pipes.</li>
+                    <li>Measure the speed of sound experimentally using a resonance tube and graphical analysis.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-purple max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "From the time of Pythagoras onwards, the connections between the formation of standing waves on strings and in pipes have been modeled mathematically and linked directly to observations of oscillating systems. In the case of sound in air and light, we can visualize the underlying waves in order to recognize the physical processes occurring. Our progress relies on creating robust models to represent these abstract superpositions, allowing us to predict complex natural harmonic frequencies from simple geometric constraints."
+            </p>
+        </section>
+
+        <!-- Section 1: Formation of Standing Waves -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">1. The Nature &amp; Formation of Standing Waves</h2>
+            <p>
+                When two travelling waves of the **same frequency, wavelength, and amplitude** travel through the same medium in **opposite directions**, they meet and superpose. The result is a waveform that oscillates in place without moving horizontally. This is called a **standing (or stationary) wave**.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-purple-100 text-purple-800 text-xs px-2.5 py-1 rounded-full font-bold">Node (N)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Points along the medium where the two waves always meet completely out of phase (phase difference of \(\pi\) radians or \(180^\circ\)). **Destructive interference** is complete, resulting in **zero displacement** at all times.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                    <span class="bg-purple-100 text-purple-800 text-xs px-2.5 py-1 rounded-full font-bold">Antinode (A)</span>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Points along the medium where the two waves meet in phase (phase difference of \(0^\circ\) or \(2\pi\) radians). **Constructive interference** is maximum, resulting in **maximum displacement** (twice the amplitude of individual waves).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-bold text-lg text-purple-950">Travelling vs. Standing Waves</h3>
+                <div class="overflow-x-auto text-xs font-sans">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100 border-b">
+                                <th class="p-2.5 border font-bold">Property</th>
+                                <th class="p-2.5 border font-bold">Travelling Waves</th>
+                                <th class="p-2.5 border font-bold">Standing Waves</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="p-2.5 border font-semibold">Energy Propagation</td>
+                                <td class="p-2.5 border">Energy is transferred through the medium in the direction of wave travel.</td>
+                                <td class="p-2.5 border">No net energy transfer. Energy remains stored/localized between nodes.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-semibold">Amplitude</td>
+                                <td class="p-2.5 border">Every particle along the medium oscillates with the same maximum amplitude.</td>
+                                <td class="p-2.5 border">Amplitude varies with position, ranging from zero at nodes to a maximum at antinodes.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-semibold">Phase Relationships</td>
+                                <td class="p-2.5 border">Phase varies continuously along the wave; no two adjacent particles are in phase.</td>
+                                <td class="p-2.5 border">All particles between adjacent nodes are in phase; particles in adjacent lobes are \(180^\circ\) out of phase.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border font-semibold">Wavelength Geometry</td>
+                                <td class="p-2.5 border">Distance between consecutive crests is \(\lambda\).</td>
+                                <td class="p-2.5 border">Distance between consecutive nodes (or consecutive antinodes) is exactly \(\frac{\lambda}{2}\).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Simulation A: Standing Wave Sandbox -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-purple-950">Simulation A: Wave Superposition Sandbox</h3>
+                <p class="text-sm text-slate-600">
+                    Observe how two travelling waves moving in opposite directions combine. Use the checkboxes to show or hide the individual **Blue Wave (moving right \(\rightarrow\))**, **Green Wave (moving left \(\leftarrow\))**, or the resultant **Red Standing Wave**.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Superposition Canvas -->
+                    <div class="canvas-container h-80 bg-slate-950 rounded-xl overflow-hidden md:col-span-6 lg:col-span-7 shadow-inner">
+                        <canvas id="canvas-superposition" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Right: Controls -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 h-80 flex flex-col justify-between shadow-sm md:col-span-6 lg:col-span-5 text-xs">
+                        <div class="space-y-4">
+                            <div>
+                                <span class="text-slate-600 font-semibold block mb-2">Display Waves:</span>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox" id="check-blue-wave" checked class="accent-blue-500">
+                                        <span>Blue Travelling Wave (\(\rightarrow\))</span>
+                                    </label>
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox" id="check-green-wave" checked class="accent-emerald-500">
+                                        <span>Green Travelling Wave (\(\leftarrow\))</span>
+                                    </label>
+                                    <label class="flex items-center gap-2">
+                                        <input type="checkbox" id="check-red-wave" checked class="accent-red-500">
+                                        <span class="font-bold text-red-600">Resultant Standing Wave</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 border-t pt-2">
+                                <div>
+                                    <label class="block text-slate-600 font-semibold mb-1">Frequency (f):</label>
+                                    <input type="range" id="slider-sup-freq" min="0.5" max="3.0" step="0.1" value="1.5" class="w-full" oninput="updateSupParams()">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-600 font-semibold mb-1">Amplitude (A):</label>
+                                    <input type="range" id="slider-sup-amp" min="10" max="30" value="20" class="w-full" oninput="updateSupParams()">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-50 border border-indigo-100 p-2.5 rounded text-[10px] text-indigo-950 leading-tight">
+                            Notice that the red nodes (marked as dots) never move vertically, while the antinodes alternate between maximum positive and negative displacement!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Boundary Conditions and Harmonics -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">2. Boundary Conditions &amp; The Harmonic Series</h2>
+            <p>
+                Standing waves can only exist at specific, quantized frequencies called **harmonics**. These frequencies are determined by the **boundary conditions** imposed at the ends of the medium:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-700">
+                <!-- String Fixed at Both Ends -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded font-bold">Stretched String / Open Pipe</span>
+                        <h4 class="font-bold text-slate-800 mt-2">Fixed-Fixed (Nodes at Both Ends)</h4>
+                        <p class="mt-1 leading-relaxed">
+                            Since both ends are clamped, they must form **Nodes**. Wavelengths must satisfy:
+                            \[L = \frac{n\lambda}{2} \implies \lambda = \frac{2L}{n} \quad (n = 1, 2, 3, \dots)\]
+                        </p>
+                    </div>
+                    <div class="derivation-block text-center font-bold text-[11px] py-1 mt-2">
+                        \[f_n = n \cdot f_1 = \frac{nv}{2L}\]
+                    </div>
+                </div>
+
+                <!-- Open Pipe -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded font-bold">Double Open Pipe</span>
+                        <h4 class="font-bold text-slate-800 mt-2">Open-Open (Antinodes at Both Ends)</h4>
+                        <p class="mt-1 leading-relaxed">
+                            Since air can oscillate freely at both ends, they must form **Antinodes**. Wavelengths satisfy:
+                            \[L = \frac{n\lambda}{2} \implies \lambda = \frac{2L}{n} \quad (n = 1, 2, 3, \dots)\]
+                        </p>
+                    </div>
+                    <div class="derivation-block text-center font-bold text-[11px] py-1 mt-2">
+                        \[f_n = n \cdot f_1 = \frac{nv}{2L}\]
+                    </div>
+                </div>
+
+                <!-- Closed Pipe -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded font-bold">Single Closed Pipe</span>
+                        <h4 class="font-bold text-slate-800 mt-2">Open-Closed (Node/Antinode)</h4>
+                        <p class="mt-1 leading-relaxed">
+                            The closed end is a **Node** (no air motion) and the open end is an **Antinode**. Wavelengths satisfy:
+                            \[L = \frac{(2n-1)\lambda}{4} \quad (n = 1, 2, 3, \dots)\]
+                        </p>
+                    </div>
+                    <div class="derivation-block text-center font-bold text-[10px] py-1 mt-2">
+                        \[f_n = (2n-1) \cdot f_1 = \frac{(2n-1)v}{4L}\]
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-900 text-sm">
+                <strong>Crucial Difference:</strong> Open pipes and stretched strings can produce **all integer harmonics** (\(f_1, 2f_1, 3f_1, \dots\)). However, closed pipes can only produce **odd harmonics** (\(f_1, 3f_1, 5f_1, \dots\)).
+            </div>
+
+            <!-- Simulation B: Boundary Conditions Explorer -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-purple-950">Simulation B: Boundary Conditions &amp; Harmonics</h3>
+                <p class="text-sm">
+                    Select a physical system and its harmonic order. Observe the resulting wave envelope. For the pipes, watch how the virtual **air molecules** oscillate longitudinally, clearly forming bands of compression (at nodes) and rare-faction (at antinodes).
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Canvas visualizer -->
+                    <div class="canvas-container h-80 bg-slate-950 rounded-xl overflow-hidden md:col-span-6 lg:col-span-7 shadow-inner">
+                        <canvas id="canvas-harmonics" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Right: Parameters and details -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 h-80 flex flex-col justify-between shadow-sm md:col-span-6 lg:col-span-5 text-xs">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-slate-600 font-semibold mb-1">Select System Type:</label>
+                                <select id="select-boundary" class="w-full bg-slate-50 border p-2 rounded-lg outline-none focus:ring-1 focus:ring-purple-500" onchange="updateHarmonicParams()">
+                                    <option value="string">Stretched String (Fixed-Fixed)</option>
+                                    <option value="open">Open Pipe (Open-Open)</option>
+                                    <option value="closed">Closed Pipe (Open-Closed)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-600 font-semibold mb-1">Harmonic Order (n):</label>
+                                <div class="grid grid-cols-4 gap-1" id="group-harmonic-buttons">
+                                    <button onclick="setHarmonicOrder(1)" id="btn-n-1" class="py-2 bg-purple-600 text-white font-bold rounded">1st</button>
+                                    <button onclick="setHarmonicOrder(2)" id="btn-n-2" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded">2nd</button>
+                                    <button onclick="setHarmonicOrder(3)" id="btn-n-3" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded">3rd</button>
+                                    <button onclick="setHarmonicOrder(4)" id="btn-n-4" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded">4th</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t pt-3 space-y-1.5 font-mono text-[11px] bg-slate-50 p-2.5 rounded border border-slate-100">
+                            <div class="flex justify-between"><span>Active Mode:</span> <span id="lbl-harm-name" class="font-bold text-slate-800">Fundamental</span></div>
+                            <div class="flex justify-between"><span>Wavelength (\(\lambda\)):</span> <span id="lbl-harm-lambda" class="font-bold text-purple-600">-- m</span></div>
+                            <div class="flex justify-between"><span>Frequency (relative):</span> <span id="lbl-harm-freq" class="font-bold text-emerald-600">-- f₁</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Virtual Laboratory — Resonance Tube Experiment -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">3. Virtual Lab: Resonance Tube Experiment (Measuring the Speed of Sound)</h2>
+            <p class="text-sm">
+                In this classic laboratory experiment, a tuning fork of known frequency \(f\) is held over a vertical tube filled with water. The water level can be adjusted, changing the active length \(L\) of the air column inside the tube. Because the water surface acts as a rigid boundary, it forces a **displacement node** at the bottom, while the open top of the tube forms an **antinode**. 
+            </p>
+            <p class="text-sm">
+                By adjusting the air column length, you can find the resonance coordinates. The **First Resonance** occurs at \(L_1 \approx \frac{\lambda}{4}\), and the **Second Resonance** at \(L_2 \approx \frac{3\lambda}{4}\). The wavelength of the sound is therefore:
+                \[\lambda = 2(L_2 - L_1)\]
+                This dual-measurement method is highly accurate because subtracting the two lengths **eliminates the end correction** error of the open tube!
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Apparatus (5 cols) -->
+                <div class="canvas-container h-[480px] flex flex-col justify-between p-4 bg-slate-900 lg:col-span-5">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Apparatus: <span class="text-cyan-400 font-bold">Resonance Tube</span></div>
+                        <div>Tuning Fork: <span id="lbl-lab-fork" class="text-yellow-400 font-bold">440 Hz</span></div>
+                    </div>
+
+                    <!-- Interactive Canvas -->
+                    <div class="relative w-full h-64 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <canvas id="canvas-resonance-lab" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="grid grid-cols-1 gap-2 text-white text-xs font-sans">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-slate-300 font-semibold mb-1">Tuning Fork Frequency:</label>
+                                <select id="select-fork-f" class="w-full bg-slate-800 border border-slate-700 p-1.5 rounded text-white text-xs focus:ring-1 focus:ring-cyan-500" onchange="updateLabSimulation()">
+                                    <option value="256">256 Hz</option>
+                                    <option value="384">384 Hz</option>
+                                    <option value="440" selected>440 Hz</option>
+                                    <option value="512">512 Hz</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                                    <span>Air Column (L):</span>
+                                    <span id="lbl-air-l" class="text-cyan-400 font-bold">20.0 cm</span>
+                                </label>
+                                <input type="range" id="slider-air-l" min="0" max="80" step="0.2" value="20" class="w-full h-1.5 bg-slate-700 rounded appearance-none cursor-pointer" oninput="updateLabSimulation()">
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="btn-strike-fork" onclick="toggleTuningFork()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded text-center text-xs transition">Strike Tuning Fork</button>
+                            <button onclick="recordLabPoint()" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 rounded text-center text-xs transition">Record Point</button>
+                        </div>
+                        <!-- Optional Audio check -->
+                        <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                            <input type="checkbox" id="check-play-audio" class="accent-cyan-500">
+                            <label for="check-play-audio">Enable physical audio tone generation (Web Audio API)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live Plot and calculations (7 cols) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 lg:col-span-7 h-[480px] flex flex-col justify-between shadow-sm">
+                    <h4 class="font-bold text-lg text-slate-800 border-b pb-2 flex justify-between">
+                        <span>Plot: Column Length \(L\) vs. \(\frac{1}{f}\)</span>
+                        <span id="lab-points-count" class="text-xs text-slate-500 font-mono">0 runs logged</span>
+                    </h4>
+
+                    <!-- SVG Graph Grid -->
+                    <div class="border rounded-xl p-4 bg-slate-950 flex items-center justify-center relative">
+                        <svg width="450" height="230" viewBox="0 0 450 230" id="svg-lab-graph" class="overflow-visible w-full max-w-[450px]">
+                            <!-- Grid lines -->
+                            <!-- y axis (L: 0.0 to 1.0 m) -->
+                            <line x1="50" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="50" y1="145" x2="420" y2="145" stroke="#1e293b" />
+                            <line x1="50" y1="110" x2="420" y2="110" stroke="#1e293b" />
+                            <line x1="50" y1="75" x2="420" y2="75" stroke="#1e293b" />
+                            <line x1="50" y1="40" x2="420" y2="40" stroke="#1e293b" />
+
+                            <!-- x axis (1/f: 0 to 0.005 s) -->
+                            <line x1="50" y1="40" x2="50" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="142.5" y1="40" x2="142.5" y2="180" stroke="#1e293b" />
+                            <line x1="235" y1="40" x2="235" y2="180" stroke="#1e293b" />
+                            <line x1="327.5" y1="40" x2="327.5" y2="180" stroke="#1e293b" />
+                            <line x1="420" y1="40" x2="420" y2="180" stroke="#1e293b" />
+
+                            <!-- Grid labels -->
+                            <text x="45" y="183" font-size="8" text-anchor="end" fill="#94a3b8">0.0</text>
+                            <text x="45" y="148" font-size="8" text-anchor="end" fill="#94a3b8">0.2</text>
+                            <text x="45" y="113" font-size="8" text-anchor="end" fill="#94a3b8">0.4</text>
+                            <text x="45" y="78" font-size="8" text-anchor="end" fill="#94a3b8">0.6</text>
+                            <text x="45" y="43" font-size="8" text-anchor="end" fill="#94a3b8">0.8</text>
+
+                            <text x="50" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">0.0</text>
+                            <text x="142.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">1.0</text>
+                            <text x="235" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">2.0</text>
+                            <text x="327.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">3.0</text>
+                            <text x="420" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">4.0</text>
+
+                            <!-- Axes titles -->
+                            <text x="235" y="210" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1">Inverse Frequency \(\frac{1}{f}\) (\(\times 10^{-3}\text{ s}\))</text>
+                            <text x="15" y="110" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1" transform="rotate(-90 15 110)">Resonant Length \(L_1\) (m)</text>
+
+                            <!-- Graph plots -->
+                            <g id="svg-lab-best-fit"></g>
+                            <g id="svg-lab-dots"></g>
+                        </svg>
+                    </div>
+
+                    <!-- Real-time Mathematical Analysis Block -->
+                    <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl space-y-2 text-xs">
+                        <h5 class="font-bold text-cyan-950">Dynamic Experimental Analysis</h5>
+                        <div class="grid grid-cols-2 gap-2 font-mono">
+                            <div>Best-Fit Slope (\(m = \frac{L_1}{1/f}\)): <span id="lab-calc-slope" class="font-extrabold text-cyan-700">--</span></div>
+                            <div>Experimental Speed of Sound (\(v = 4m\)): <span id="lab-calc-v" class="font-extrabold text-cyan-700">-- m/s</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experimental data table log -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 overflow-x-auto space-y-3 shadow-sm font-sans">
+                <h3 class="font-bold text-slate-800 text-sm">Recorded Observations Log Table</h3>
+                <table class="w-full text-xs text-left border-collapse" id="tbl-lab-logs">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                            <th class="p-2 border">Run No.</th>
+                            <th class="p-2 border">Frequency \(f\) (Hz)</th>
+                            <th class="p-2 border">1st Resonant Length \(L_1\) (cm)</th>
+                            <th class="p-2 border text-right">Value \(\frac{1}{f}\) (s)</th>
+                            <th class="p-2 border text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lab-tbl-body" class="divide-y divide-slate-100 font-mono">
+                        <tr id="lab-empty-row"><td colspan="5" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Align the slider with the loud sound peak and click "Record Point".</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: Solved Worked Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2">4. Solved Worked Examples</h2>
+
+            <!-- Worked Example 1 (Slide 33 Pipe calculations) -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded font-bold">Worked Example 1: Comparing Open &amp; Closed Pipes (Slide 33)</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: An organ pipe P is closed at one end and has a length \(L\). Another organ pipe Q is open at both ends. 
+                    The fundamental frequency of the closed pipe P is \(f_P\). If the fundamental frequency of the open pipe Q is to be equal to \(f_P\), determine the necessary length of pipe Q in terms of \(L\).
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900 text-sm">Step-by-step Solution:</p>
+                    <p><b>Step 1: Write down the fundamental boundary conditions for both pipes</b><br>
+                    • Closed Pipe P (one end closed, one end open):<br>
+                    The fundamental mode has a node at the closed end and an antinode at the open end, corresponding to exactly one-quarter of a wavelength:<br>
+                    \[\frac{\lambda_P}{4} = L \implies \lambda_P = 4L\]
+                    Using the wave equation \(v = f\lambda\), the fundamental frequency of pipe P is:<br>
+                    \[f_P = \frac{v}{\lambda_P} = \frac{v}{4L}\]
+                    <br>
+                    • Open Pipe Q (both ends open):<br>
+                    The fundamental mode has antinodes at both ends with a node in the center, corresponding to exactly half a wavelength:<br>
+                    \[\frac{\lambda_Q}{2} = L_Q \implies \lambda_Q = 2L_Q\]
+                    Using the wave equation, the fundamental frequency of pipe Q is:<br>
+                    \[f_Q = \frac{v}{\lambda_Q} = \frac{v}{2L_Q}\]</p>
+
+                    <p><b>Step 2: Equate the two fundamental frequencies and solve for \(L_Q\)</b><br>
+                    Since we require \(f_Q = f_P\):<br>
+                    \[\frac{v}{2L_Q} = \frac{v}{4L}\]
+                    Dividing out the wave speed \(v\) and cross-multiplying:<br>
+                    \[2L_Q = 4L \implies \mathbf{L_Q = 2L}\]
+                    The open pipe Q must be exactly **twice as long** as the closed pipe P to have the same fundamental frequency.</p>
+                </div>
+            </div>
+
+            <!-- Worked Example 2 (Melde's string tension) -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded font-bold">Worked Example 2: String Harmonics &amp; Tension</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: A uniform string of length \(1.50\text{ m}\) is stretched between two fixed supports. When driven at a frequency of \(120\text{ Hz}\), the string forms a standing wave with three distinct loops (third harmonic). Calculate the speed of the travelling waves on this string.
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900 text-sm">Step-by-step Solution:</p>
+                    <p><b>Step 1: Relate the number of loops to the wavelength</b><br>
+                    For a string fixed at both ends, each loop corresponds to exactly half a wavelength (\(\frac{\lambda}{2}\)). Since there are three loops:<br>
+                    \[L = 3 \cdot \left(\frac{\lambda}{2}\right) \implies \lambda = \frac{2L}{3}\]
+                    Substitute the given length \(L = 1.50\text{ m}\):<br>
+                    \[\lambda = \frac{2 \times 1.50\text{ m}}{3} = \mathbf{1.00\text{ m}}\]</p>
+
+                    <p><b>Step 2: Apply the wave equation to calculate velocity</b><br>
+                    \[v = f \lambda\]
+                    Substitute \(f = 120\text{ Hz}\) and \(\lambda = 1.00\text{ m}\):<br>
+                    \[v = 120\text{ Hz} \times 1.00\text{ m} = \mathbf{120\text{ m s}^{-1}}.\]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-purple-950 pt-8">5. Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 1: Resonance Tube Calculations</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A tuning fork of frequency \(512\text{ Hz}\) is held over a resonance tube. The first loud resonance is heard when the air column length is \(L_1 = 16.5\text{ cm}\) (\(0.165\text{ m}\)), and the second resonance is heard at \(L_2 = 49.5\text{ cm}\) (\(0.495\text{ m}\)).
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the wavelength (\(\lambda\)) of the sound waves. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Wavelength" step="0.001">
+                            <span class="text-slate-500 text-sm">meters (m)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Determine the speed of sound (\(v\)) inside the tube. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Speed of Sound" step="0.1">
+                            <span class="text-slate-500 text-sm">m s⁻¹</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Wavelength Calculation</b><br>
+                    The distance between two consecutive resonance nodes (first and second resonances) of a closed tube is exactly half a wavelength (\(\frac{\lambda}{2}\)):<br>
+                    \[L_2 - L_1 = \frac{\lambda}{2} \implies \lambda = 2(L_2 - L_1)\]<br>
+                    Substitute the values:<br>
+                    \[\lambda = 2(0.495\text{ m} - 0.165\text{ m}) = 2(0.330\text{ m}) = \mathbf{0.660\text{ m}} \quad (66.0\text{ cm}).\]</p>
+                    
+                    <p><b>Part b): Speed of Sound</b><br>
+                    Apply the wave equation directly:<br>
+                    \[v = f \lambda\]<br>
+                    Substitute \(f = 512\text{ Hz}\) and \(\lambda = 0.660\text{ m}\):<br>
+                    \[v = 512\text{ Hz} \times 0.660\text{ m} = \mathbf{337.92\text{ m s}^{-1}} \quad (\text{approx. } 338\text{ m s}^{-1}).\]</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 2: Wave Speed on Stretched String</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A string of length \(1.20\text{ m}\) is held fixed at both ends. It oscillates at its second harmonic with a frequency of \(80.0\text{ Hz}\).
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">Calculate the speed (\(v\)) of the transverse wave on the string. [6 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Wave Speed" step="0.1">
+                            <span class="text-slate-500 text-sm">m s⁻¹</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Step 1: Identify the wavelength of the second harmonic</b><br>
+                    For a string fixed at both ends, the second harmonic has exactly two loops, which equals one full wavelength (\(\lambda\)):<br>
+                    \[L = \lambda \implies \lambda = 1.20\text{ m}\\]</p>
+                    <p><b>Step 2: Calculate wave speed using the wave equation</b><br>
+                    \[v = f \lambda\]<br>
+                    Substitute \(f = 80.0\text{ Hz}\) and \(\lambda = 1.20\text{ m}\):<br>
+                    \[v = 80.0\text{ Hz} \times 1.20\text{ m} = \mathbf{96.0\text{ m s}^{-1}}.\]</p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 (New: Microwave Oven Physics) -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-purple-900">Task 3: Standing Waves in a Microwave Oven</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A microwave oven heats food by establishing electromagnetic standing waves inside its cavity. The oven utilizes microwaves with a high operating frequency of \(2.45\text{ GHz}\) (\(2.45 \times 10^9\text{ Hz}\)). The speed of the electromagnetic waves is the speed of light, \(c = 3.00 \times 10^8\text{ m s}^{-1}\).
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">a) Calculate the wavelength (\(\lambda\)) of the cooking microwaves. [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3a-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Wavelength" step="0.001">
+                            <span class="text-slate-500 text-sm">meters (m)</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">b) Determine the distance between two consecutive "hot spots" (where adjacent antinodes constructively interfere and cook food most rapidly). [3 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task3b-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500" placeholder="Distance" step="0.001">
+                            <span class="text-slate-500 text-sm">meters (m)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-purple-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Part a): Wavelength Calculation</b><br>
+                    We can obtain the wavelength directly from the wave equation for light (\(c = f \lambda\)):<br>
+                    \[\lambda = \frac{c}{f}\]<br>
+                    Substitute the known speed of light \(3.00 \times 10^8\text{ m s}^{-1}\) and the frequency \(2.45 \times 10^9\text{ Hz}\):<br>
+                    \[\lambda = \frac{3.00 \times 10^8\text{ m s}^{-1}}{2.45 \times 10^9\text{ Hz}} \approx \mathbf{0.122\text{ m}} \quad (12.2\text{ cm}).\]</p>
+                    
+                    <p><b>Part b): Hot Spot Distance Calculation</b><br>
+                    In any electromagnetic standing wave pattern, peak constructive interference (antinodes where thermal cooking occurs) alternates continuously with zero-displacement nodes. 
+                    The physical distance separating any two consecutive antinodes is always half a wavelength (\(\frac{\lambda}{2}\)):<br>
+                    \[\text{Distance} = \frac{\lambda}{2} = \frac{0.12245\text{ m}}{2} \approx \mathbf{0.061\text{ m}} \quad (6.1\text{ cm}).\]<br>
+                    <i>Note: Because these "hot spots" sit only about \(6\text{ cm}\) apart inside the chamber, placing food on a stationary plate would cook some spots completely while leaving others cold. This is why microwave ovens must use a rotating turntable!</i></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-purple-50/30 p-8 rounded-3xl border border-purple-100">
+            <h2 class="text-3xl font-bold text-purple-900 border-b-2 border-purple-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. How is a node defined in a standing wave?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">A: A point of maximum oscillation amplitude.</button>
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">B: A point along the medium experiencing complete destructive interference, resulting in zero displacement.</button>
+                        <button onclick="checkMCQ(1, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-1">C: The region where energy transfers at its maximum rate.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. What is the phase difference between two vibrating particles situated inside the same loop/lobe of a standing wave?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">A: They vibrate in phase (phase difference is 0 degrees).</button>
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">B: They vibrate in anti-phase (phase difference is 180 degrees).</button>
+                        <button onclick="checkMCQ(2, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-2">C: The phase varies continuously with distance.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. Why can only odd harmonics exist inside a pipe closed at one end?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">A: Because the closed end must be an antinode.</button>
+                        <button onclick="checkMCQ(3, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">B: Because the boundary conditions require a node at the closed end and an antinode at the open end, fitting only odd quarter-wavelength multiples.</button>
+                        <button onclick="checkMCQ(3, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-3">C: Because sound waves are transverse.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. What is the physical distance between a node and its adjacent antinode in a standing wave?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">A: A full wavelength \(\lambda\).</button>
+                        <button onclick="checkMCQ(4, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">B: One quarter of a wavelength \(\frac{\lambda}{4}\).</button>
+                        <button onclick="checkMCQ(4, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-4">C: One half of a wavelength \(\frac{\lambda}{2}\).</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. Why is there no net transfer of energy along a stationary wave?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">A: Two identical travelling waves transmit equal energy in opposite directions, resulting in zero net propagation.</button>
+                        <button onclick="checkMCQ(5, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">B: The energy is continuously absorbed and destroyed at the displacement antinodes.</button>
+                        <button onclick="checkMCQ(5, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-purple-50 transition quiz-opt-5">C: Because the particles are locked in place and do not oscillate at all.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-purple-200 py-12 px-6 text-center text-sm border-t border-purple-950">
+        <p>&copy; 2026 Stationary Waves Physics Lesson. Standard representation without dollar signs.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DYNAMIC PHYSICS SANDBOX ENGINES
+        // ==========================================
+
+        // --- 1. SIMULATION A: SUPERPOSITION SANDBOX ---
+        const canvasSup = document.getElementById('canvas-superposition');
+        const ctxSup = canvasSup ? canvasSup.getContext('2d') : null;
+        let supFreq = 1.5;
+        let supAmp = 20;
+        let supTimePhase = 0;
+
+        function updateSupParams() {
+            supFreq = parseFloat(document.getElementById('slider-sup-freq').value);
+            supAmp = parseFloat(document.getElementById('slider-sup-amp').value);
+        }
+
+        function drawSuperposition() {
+            if (!ctxSup) return;
+
+            // Handle responsive sizing
+            const w = canvasSup.parentElement.clientWidth;
+            if (canvasSup.width !== w) {
+                canvasSup.width = w;
+                canvasSup.height = 250;
+            }
+
+            ctxSup.clearRect(0, 0, canvasSup.width, canvasSup.height);
+            supTimePhase += 0.05 * supFreq;
+
+            const midY = canvasSup.height / 2;
+            const waveLength = 120; // in pixels
+            const k = (2 * Math.PI) / waveLength;
+            const omega = 2 * Math.PI;
+
+            const showBlue = document.getElementById('check-blue-wave').checked;
+            const showGreen = document.getElementById('check-green-wave').checked;
+            const showRed = document.getElementById('check-red-wave').checked;
+
+            // Draw baseline
+            ctxSup.strokeStyle = '#334155';
+            ctxSup.lineWidth = 1;
+            ctxSup.beginPath();
+            ctxSup.moveTo(0, midY);
+            ctxSup.lineTo(canvasSup.width, midY);
+            ctxSup.stroke();
+
+            // 1. Blue Wave (moving right ->)
+            if (showBlue) {
+                ctxSup.strokeStyle = 'rgba(59, 130, 246, 0.5)';
+                ctxSup.lineWidth = 1.5;
+                ctxSup.beginPath();
+                for (let x = 0; x < canvasSup.width; x++) {
+                    const y = midY - supAmp * Math.sin(k * x - omega * supTimePhase);
+                    if (x === 0) ctxSup.moveTo(x, y);
+                    else ctxSup.lineTo(x, y);
+                }
+                ctxSup.stroke();
+            }
+
+            // 2. Green Wave (moving left <-)
+            if (showGreen) {
+                ctxSup.strokeStyle = 'rgba(16, 185, 129, 0.5)';
+                ctxSup.lineWidth = 1.5;
+                ctxSup.beginPath();
+                for (let x = 0; x < canvasSup.width; x++) {
+                    const y = midY - supAmp * Math.sin(k * x + omega * supTimePhase);
+                    if (x === 0) ctxSup.moveTo(x, y);
+                    else ctxSup.lineTo(x, y);
+                }
+                ctxSup.stroke();
+            }
+
+            // 3. Red Wave (Resultant Standing Wave)
+            // y = 2A * sin(kx) * cos(wt)
+            if (showRed) {
+                ctxSup.strokeStyle = '#ef4444';
+                ctxSup.lineWidth = 3;
+                ctxSup.beginPath();
+                for (let x = 0; x < canvasSup.width; x++) {
+                    const y = midY - (2 * supAmp) * Math.sin(k * x) * Math.cos(omega * supTimePhase);
+                    if (x === 0) ctxSup.moveTo(x, y);
+                    else ctxSup.lineTo(x, y);
+                }
+                ctxSup.stroke();
+
+                // Draw node dots
+                ctxSup.fillStyle = '#ef4444';
+                for (let x = 0; x < canvasSup.width; x += waveLength / 2) {
+                    ctxSup.beginPath();
+                    ctxSup.arc(x, midY, 4, 0, Math.PI * 2);
+                    ctxSup.fill();
+                }
+            }
+
+            requestAnimationFrame(drawSuperposition);
+        }
+
+
+        // --- 2. SIMULATION B: BOUNDARY CONDITIONS EXPLORER ---
+        const canvasHarm = document.getElementById('canvas-harmonics');
+        const ctxHarm = canvasHarm ? canvasHarm.getContext('2d') : null;
+        let activeBoundary = 'string'; // 'string', 'open', 'closed'
+        let activeN = 1;
+        let harmTimePhase = 0;
+
+        // Particle arrays for pipe sound longitudinal oscillation simulation
+        let gasParticles = [];
+        const numParticles = 120;
+
+        function initGasParticles() {
+            gasParticles = [];
+            const w = canvasHarm.width || 300;
+            const h = canvasHarm.height || 200;
+            for (let i = 0; i < numParticles; i++) {
+                gasParticles.push({
+                    x0: 30 + Math.random() * (w - 60),
+                    y: 40 + Math.random() * (h - 80),
+                    vx: 0,
+                    r: 2.5
+                });
+            }
+        }
+
+        function setHarmonicOrder(n) {
+            activeN = n;
+            
+            // Highlight buttons
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById('btn-n-' + i);
+                if (btn) {
+                    if (i === n) {
+                        btn.className = "py-2 bg-purple-600 text-white font-bold rounded";
+                    } else {
+                        btn.className = "py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded";
+                    }
+                }
+            }
+            updateHarmonicParams();
+        }
+
+        function updateHarmonicParams() {
+            activeBoundary = document.getElementById('select-boundary').value;
+
+            const nameLbl = document.getElementById('lbl-harm-name');
+            const lambdaLbl = document.getElementById('lbl-harm-lambda');
+            const freqLbl = document.getElementById('lbl-harm-freq');
+
+            const L = 1.20; // virtual system length in meters
+
+            // Calculate metrics based on boundary and N
+            if (activeBoundary === 'string' || activeBoundary === 'open') {
+                const lambda = (2 * L) / activeN;
+                lambdaLbl.innerText = lambda.toFixed(2) + ' m';
+                freqLbl.innerText = activeN + ' f₁';
+                nameLbl.innerText = getHarmonicName(activeN);
+            } else {
+                // Closed pipe: only odd harmonics exist
+                // We map activeN (1, 2, 3, 4) to odd indicators (1st, 3rd, 5th, 7th)
+                const oddN = 2 * activeN - 1;
+                const lambda = (4 * L) / oddN;
+                lambdaLbl.innerText = lambda.toFixed(2) + ' m';
+                freqLbl.innerText = oddN + ' f₁';
+                nameLbl.innerText = getHarmonicName(oddN);
+            }
+        }
+
+        function getHarmonicName(n) {
+            if (n === 1) return "1st Harmonic (Fundamental)";
+            if (n === 2) return "2nd Harmonic (1st Overtone)";
+            if (n === 3) return "3rd Harmonic (2nd Overtone)";
+            if (n === 4) return "4th Harmonic (3rd Overtone)";
+            return n + "th Harmonic";
+        }
+
+        function drawHarmonics() {
+            if (!ctxHarm) return;
+
+            const w = canvasHarm.parentElement.clientWidth;
+            if (canvasHarm.width !== w) {
+                canvasHarm.width = w;
+                canvasHarm.height = 250;
+                initGasParticles();
+            }
+
+            ctxHarm.clearRect(0, 0, canvasHarm.width, canvasHarm.height);
+            harmTimePhase += 0.08;
+
+            const midY = canvasHarm.height / 2;
+            const startX = 40;
+            const endX = canvasHarm.width - 40;
+            const L_px = endX - startX;
+
+            const maxAmp = 30; // visual envelope height
+
+            if (activeBoundary === 'string') {
+                // Draw rigid string supports
+                ctxHarm.fillStyle = '#475569';
+                ctxHarm.fillRect(startX - 5, midY - 20, 5, 40);
+                ctxHarm.fillRect(endX, midY - 20, 5, 40);
+
+                // Draw standing wave envelopes
+                ctxHarm.strokeStyle = 'rgba(168, 85, 247, 0.25)';
+                ctxHarm.lineWidth = 1;
+                ctxHarm.beginPath();
+                for (let x_px = startX; x_px <= endX; x_px++) {
+                    const normX = (x_px - startX) / L_px; // 0 to 1
+                    const envelope = maxAmp * Math.sin(activeN * Math.PI * normX);
+                    if (x_px === startX) ctxHarm.moveTo(x_px, midY - envelope);
+                    else ctxHarm.lineTo(x_px, midY - envelope);
+                }
+                for (let x = endX; x >= startX; x--) {
+                    const fraction = (x - startX) / (endX - startX);
+                    const envelope = maxYOfEnvelope('string', fraction);
+                    ctxHarm.lineTo(x, midY + envelope);
+                }
+                ctxHarm.stroke();
+
+                // Draw active oscillating string thread
+                ctxHarm.strokeStyle = '#a855f7';
+                ctxHarm.lineWidth = 3;
+                ctxHarm.beginPath();
+                const timeFactor = Math.cos(harmTimePhase);
+                for (let x_px = startX; x_px <= endX; x_px++) {
+                    const fraction = (x_px - startX) / L_px;
+                    const yOffset = maxAmplitudeFactor('string', fraction) * timeFactor;
+                    if (x_px === startX) ctxHarm.moveTo(x_px, midY - yOffset);
+                    else ctxHarm.lineTo(x_px, midY - yOffset);
+                }
+                ctxHarm.stroke();
+
+            } else {
+                // DRAW PIPES (Open or Closed)
+                // Draw pipe outlines
+                ctxHarm.strokeStyle = '#64748b';
+                ctxHarm.lineWidth = 3;
+                ctxHarm.beginPath();
+                // Top wall
+                ctxHarm.moveTo(startX, midY - 40);
+                ctxHarm.lineTo(endX, midY - 40);
+                // Bottom wall
+                ctxHarm.moveTo(startX, midY + 40);
+                ctxHarm.lineTo(endX, midY + 40);
+                ctxHarm.stroke();
+
+                if (activeBoundary === 'closed') {
+                    // Draw closed barrier on right
+                    ctxHarm.fillRect(endX - 2, midY - 40, 4, 80);
+                }
+
+                // Draw sound displacement envelopes inside pipe
+                ctxHarm.strokeStyle = 'rgba(6, 182, 212, 0.25)';
+                ctxHarm.lineWidth = 1;
+                ctxHarm.beginPath();
+                for (let x_px = startX; x_px <= endX; x_px++) {
+                    const fraction = (x_px - startX) / L_px;
+                    const env = maxAmplitudeFactor(activeBoundary, fraction);
+                    if (x_px === startX) ctxHarm.moveTo(x_px, midY - env);
+                    else ctxHarm.lineTo(x_px, midY - env);
+                }
+                for (let x_px = endX; x_px >= startX; x_px--) {
+                    const fraction = (x_px - startX) / L_px;
+                    const env = maxAmplitudeFactor(activeBoundary, fraction);
+                    ctxHarm.lineTo(x_px, midY + env);
+                }
+                ctxHarm.stroke();
+
+                // Animate longitudinal gas particles
+                const timeFactor = Math.cos(harmTimePhase);
+                ctxHarm.fillStyle = 'rgba(34, 211, 238, 0.6)';
+
+                gasParticles.forEach(p => {
+                    const fraction = (p.x0 - startX) / L_px;
+                    // displacement is parallel to axis (x-direction)
+                    const amp = maxAmplitudeFactor(activeBoundary, fraction);
+                    const dispX = amp * 0.45 * timeFactor;
+
+                    // render particle
+                    ctxHarm.beginPath();
+                    ctxHarm.arc(p.x0 + dispX, p.y, p.r, 0, Math.PI * 2);
+                    ctxHarm.fill();
+                });
+            }
+
+            requestAnimationFrame(drawHarmonics);
+        }
+
+        // Helper to find the standing envelope amplitude at any normalized coordinate x [0, 1]
+        function maxAmplitudeFactor(type, x) {
+            const maxAmp = 30;
+            if (type === 'string') {
+                return maxAmp * Math.sin(activeN * Math.PI * x);
+            } else if (type === 'open') {
+                // open-open: Antinodes at both ends (cos function)
+                return maxAmp * Math.cos(activeN * Math.PI * x);
+            } else if (type === 'closed') {
+                // open-closed: Antinode on left (x=0), Node on right (x=1)
+                const oddN = 2 * activeN - 1;
+                return maxAmp * Math.cos(oddN * Math.PI * x / 2);
+            }
+            return 0;
+        }
+
+        function maxYOfEnvelope(type, x) {
+            return maxAmplitudeFactor(type, x);
+        }
+
+
+        // --- 3. SIMULATION C: RESONANCE TUBE LABORATORY ---
+        const canvasLab = document.getElementById('canvas-resonance-lab');
+        const ctxLab = canvasLab ? canvasLab.getContext('2d') : null;
+        let labFreq = 440; // Hz
+        let airColumnLCm = 20.0; // cm
+        let isForkActive = false;
+        let forkTimePhase = 0;
+        let labPointsList = [];
+
+        // Web Audio API properties for real tone generation
+        let audioCtx = null;
+        let osc = null;
+        let gainNode = null;
+
+        function updateLabSimulation() {
+            labFreq = parseInt(document.getElementById('select-fork-f').value);
+            airColumnLCm = parseFloat(document.getElementById('slider-air-l').value);
+
+            document.getElementById('lbl-lab-fork').innerText = labFreq + ' Hz';
+            document.getElementById('lbl-air-l').innerText = airColumnLCm.toFixed(1) + ' cm';
+
+            // Calculate current resonance loudness based on proximity to resonant quarters
+            const speedSound = 343.0; // m/s
+            const lambdaCm = (speedSound / labFreq) * 100; // wavelength in cm
+
+            // First resonance: L1 = lambda / 4
+            const r1 = lambdaCm / 4;
+            // Second resonance: L2 = 3 * lambda / 4
+            const r2 = 3 * lambdaCm / 4;
+
+            const delta1 = Math.abs(airColumnLCm - r1);
+            const delta2 = Math.abs(airColumnLCm - r2);
+
+            // Compute resonance factor (peaks at 1.0 when perfectly aligned)
+            const spread = 2.2; // sharpness of peak
+            const loudness = Math.exp(-Math.pow(delta1, 2) / (2 * spread * spread)) +
+                             Math.exp(-Math.pow(delta2, 2) / (2 * spread * spread));
+
+            // Adjust audio oscillator volume if active
+            if (isForkActive && gainNode) {
+                const playAudio = document.getElementById('check-play-audio').checked;
+                if (playAudio) {
+                    // scale gain Node safely
+                    gainNode.gain.setTargetAtTime(Math.min(0.2, loudness * 0.15), audioCtx.currentTime, 0.05);
+                } else {
+                    gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+                }
+            }
+        }
+
+        function toggleTuningFork() {
+            isForkActive = !isForkActive;
+            const btn = document.getElementById('btn-strike-fork');
+            
+            if (isForkActive) {
+                btn.innerText = "Stop Tuning Fork";
+                btn.className = "flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded text-center text-xs transition";
+                
+                // Initialize Audio Context if checked
+                const playAudio = document.getElementById('check-play-audio').checked;
+                if (playAudio) {
+                    try {
+                        if (!audioCtx) {
+                            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        }
+                        if (audioCtx.state === 'suspended') {
+                            audioCtx.resume();
+                        }
+                        osc = audioCtx.createOscillator();
+                        gainNode = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = labFreq;
+                        gainNode.gain.value = 0; // starts silent, ramps up on update
+                        osc.connect(gainNode);
+                        gainNode.connect(audioCtx.destination);
+                        osc.start();
+                    } catch (err) {
+                        console.log("Audio context block: " + err.message);
+                    }
+                }
+            } else {
+                btn.innerText = "Strike Tuning Fork";
+                btn.className = "flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded text-center text-xs transition";
+                killAudio();
+            }
+        }
+
+        function killAudio() {
+            if (osc) {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch(e) {}
+                osc = null;
+            }
+        }
+
+        function recordLabPoint() {
+            const oneOverF = 1 / labFreq;
+            const airLMeters = airColumnLCm / 100;
+
+            // Remove existing duplicates of same frequency in log
+            labPointsList = labPointsList.filter(pt => pt.f !== labFreq);
+
+            labPointsList.push({
+                f: labFreq,
+                xVal: oneOverF,
+                yVal: airLMeters
+            });
+
+            labPointsList.sort((a, b) => a.xVal - b.xVal);
+
+            updateLabTable();
+            recalculateLabRegression();
+        }
+
+        function updateLabTable() {
+            const tbody = document.getElementById('lab-tbl-body');
+            tbody.innerHTML = '';
+
+            if (labPointsList.length === 0) {
+                tbody.innerHTML = `<tr id="lab-empty-row"><td colspan="5" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Align the slider with the loud sound peak and click "Record Point".</td></tr>`;
+                return;
+            }
+
+            document.getElementById('lab-points-count').innerText = labPointsList.length + ' runs logged';
+
+            labPointsList.forEach((pt, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b";
+                tr.innerHTML = `
+                    <td class="p-2 border font-mono">${idx + 1}</td>
+                    <td class="p-2 border font-mono">${pt.f} Hz</td>
+                    <td class="p-2 border font-mono">${(pt.yVal * 100).toFixed(1)} cm</td>
+                    <td class="p-2 border text-right font-mono">${pt.xVal.toExponential(3)} s</td>
+                    <td class="p-2 border text-center font-mono">
+                        <button onclick="removeLabPoint(${idx})" class="text-red-500 hover:text-red-700 font-bold hover:underline">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function removeLabPoint(idx) {
+            labPointsList.splice(idx, 1);
+            updateLabTable();
+            recalculateLabRegression();
+        }
+
+        function clearLabData() {
+            labPointsList = [];
+            updateLabTable();
+            recalculateLabRegression();
+        }
+
+        function recalculateLabRegression() {
+            const numPts = labPointsList.length;
+            let slope = null;
+
+            // Fit line passing through origin (L = m * 1/f) where m = v/4
+            // slope m = sum(x*y) / sum(x^2)
+            if (numPts >= 1) {
+                let sumXY = 0;
+                let sumXX = 0;
+                for (let i = 0; i < numPts; i++) {
+                    const x = labPointsList[i].xVal;
+                    const y = labPointsList[i].yVal;
+                    sumXY += x * y;
+                    sumXX += x * x;
+                }
+                if (sumXX > 0) {
+                    slope = sumXY / sumXX;
+                }
+            }
+
+            const slopeEl = document.getElementById('lab-calc-slope');
+            const vEl = document.getElementById('lab-calc-v');
+
+            if (slope !== null) {
+                slopeEl.innerText = slope.toFixed(1) + " m/s";
+                const calculatedV = 4 * slope;
+                vEl.innerText = calculatedV.toFixed(1) + " m/s";
+            } else {
+                slopeEl.innerText = "--";
+                vEl.innerText = "-- m/s";
+            }
+
+            drawLabGraph(slope);
+        }
+
+        function drawLabGraph(slope) {
+            const dotGrp = document.getElementById('svg-lab-dots');
+            const lineGrp = document.getElementById('svg-lab-best-fit');
+            if (!dotGrp || !lineGrp) return;
+
+            dotGrp.innerHTML = '';
+            lineGrp.innerHTML = '';
+
+            // Coordinate conversion helpers
+            // X-axis limit: 1/f goes 0 to 0.004 s -> maps to width 50 to 420 px (span = 370px)
+            // Y-axis limit: L goes 0 to 0.8 m -> maps to height 180 down to 40 px (span = 140px)
+            const mapX = (xVal) => 50 + (xVal / 0.004) * 370;
+            const mapY = (yVal) => 180 - (yVal / 0.8) * 140;
+
+            // Plot best-fit line
+            if (slope !== null) {
+                const startX = 0.0;
+                const startY = 0.0;
+                let endX = 0.8 / slope;
+                if (endX > 0.004) endX = 0.004;
+                const endY = slope * endX;
+
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', mapX(startX));
+                line.setAttribute('y1', mapY(startY));
+                line.setAttribute('x2', mapX(endX));
+                line.setAttribute('y2', mapY(endY));
+                line.setAttribute('stroke', '#a855f7');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('stroke-dasharray', '3');
+                lineGrp.appendChild(line);
+            }
+
+            // Plot recorded points
+            labPointsList.forEach(pt => {
+                const cx = mapX(pt.xVal);
+                const cy = mapY(pt.yVal);
+
+                if (cx >= 50 && cx <= 420 && cy >= 40 && cy <= 180) {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute('cx', cx);
+                    circle.setAttribute('cy', cy);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', '#f59e0b');
+                    circle.setAttribute('stroke', '#1e293b');
+                    circle.setAttribute('stroke-width', '1.5');
+                    dotGrp.appendChild(circle);
+                }
+            });
+        }
+
+        function drawResonanceLab() {
+            if (!ctxLab) return;
+
+            // Handle responsive canvas sizing
+            const w = canvasLab.parentElement.clientWidth;
+            if (canvasLab.width !== w) {
+                canvasLab.width = w;
+                canvasLab.height = 250;
+            }
+
+            ctxLab.clearRect(0, 0, canvasLab.width, canvasLab.height);
+            forkTimePhase += 0.2;
+
+            const cx = canvasLab.width / 2;
+            const cy = canvasLab.height / 2;
+
+            // Calculate current loudness peak
+            const speedSound = 343.0;
+            const lambdaCm = (speedSound / labFreq) * 100;
+            const r1 = lambdaCm / 4;
+            const r2 = 3 * lambdaCm / 4;
+
+            const delta1 = Math.abs(airColumnLCm - r1);
+            const delta2 = Math.abs(airColumnLCm - r2);
+            const spread = 2.2;
+            const loudness = Math.exp(-Math.pow(delta1, 2) / (2 * spread * spread)) +
+                             Math.exp(-Math.pow(delta2, 2) / (2 * spread * spread));
+
+            // 1. Draw glass tube (Y range 40 to 220, width 40px)
+            ctxLab.strokeStyle = '#94a3b8';
+            ctxLab.lineWidth = 3;
+            ctxLab.beginPath();
+            ctxLab.moveTo(cx - 20, 30);
+            ctxLab.lineTo(cx - 20, 210);
+            ctxLab.lineTo(cx + 20, 210);
+            ctxLab.lineTo(cx + 20, 30);
+            ctxLab.stroke();
+
+            // 2. Draw water column based on Air column length slider (0 to 80cm)
+            // scale: 80cm = 160px. Tube height is 160px.
+            const airHeightPx = airColumnLCm * 2; // maps to [0, 160]
+            const waterYStart = 40 + airHeightPx;
+
+            ctxLab.fillStyle = 'rgba(59, 130, 246, 0.45)'; // transparent water blue
+            ctxLab.fillRect(cx - 18, waterYStart, 36, 210 - waterYStart);
+
+            // Water surface line
+            ctxLab.strokeStyle = '#60a5fa';
+            ctxLab.lineWidth = 2.5;
+            ctxLab.beginPath();
+            ctxLab.moveTo(cx - 18, waterYStart);
+            ctxLab.lineTo(cx + 18, waterYStart);
+            ctxLab.stroke();
+
+            // 3. Draw Tuning Fork at top (pulsing if active)
+            const forkOffset = isForkActive ? 1.5 * Math.sin(forkTimePhase) : 0;
+            ctxLab.strokeStyle = '#cbd5e1';
+            ctxLab.lineWidth = 2.5;
+            ctxLab.beginPath();
+            // stem
+            ctxLab.moveTo(cx, 10);
+            ctxLab.lineTo(cx, 22);
+            // base curve
+            ctxLab.moveTo(cx - 10, 22);
+            ctxLab.quadraticCurveTo(cx, 27, cx + 10, 22);
+            // prongs
+            ctxLab.moveTo(cx - 10, 22);
+            ctxLab.lineTo(cx - 10 + forkOffset, 5);
+            ctxLab.moveTo(cx + 10, 22);
+            ctxLab.lineTo(cx + 10 - forkOffset, 5);
+            ctxLab.stroke();
+
+            // 4. Draw sound wave propagation waves emitting from top of tube
+            if (isForkActive) {
+                // draw arcs radiating outwards from tuning fork
+                ctxLab.strokeStyle = 'rgba(168, 85, 247, ' + (0.15 + loudness * 0.7) + ')';
+                ctxLab.lineWidth = 1.5 + loudness * 3.0; // thicker lines for louder resonance
+                
+                for (let r = 8; r < 40; r += 12) {
+                    const waveR = r + (forkTimePhase * 1.5) % 12;
+                    ctxLab.beginPath();
+                    ctxLab.arc(cx, 30, waveR, Math.PI * 0.15, Math.PI * 0.85);
+                    ctxLab.stroke();
+                }
+
+                // Draw central red "Sound intensity/loudness" beam inside the tube
+                ctxLab.fillStyle = 'rgba(239, 68, 68, ' + (loudness * 0.35) + ')';
+                ctxLab.fillRect(cx - 18, 40, 36, airHeightPx);
+            }
+
+            // 5. Draw live "Loudness Decibel Scale" bar
+            const meterW = 60;
+            const meterH = 12;
+            const mx = cx + 45;
+            const my = 40;
+
+            ctxLab.fillStyle = '#1e293b';
+            ctxLab.fillRect(mx, my, meterW, meterH);
+            ctxLab.strokeStyle = '#475569';
+            ctxLab.strokeRect(mx, my, meterW, meterH);
+
+            if (isForkActive) {
+                // scale energy bar based on current proximity to resonance
+                ctxLab.fillStyle = loudness > 0.85 ? '#ef4444' : (loudness > 0.4 ? '#fbbf24' : '#10b981');
+                ctxLab.fillRect(mx + 1, my + 1, (meterW - 2) * Math.min(1.0, loudness), meterH - 2);
+            }
+
+            ctxLab.font = 'bold 7px sans-serif';
+            ctxLab.fillStyle = '#cbd5e1';
+            ctxLab.fillText("LOUDNESS", mx + 2, my - 4);
+
+            requestAnimationFrame(drawResonanceLab);
+        }
+
+        // ==========================================
+        // WORKBOOK DATA CHECKERS
+        // ==========================================
+        function checkTask1() {
+            const valA = parseFloat(document.getElementById('task1a-input').value);
+            const valB = parseFloat(document.getElementById('task1b-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // a) lambda = 2 * (0.495 - 0.165) = 0.660 m
+            // b) v = f * lambda = 512 * 0.660 = 337.9 m/s
+            const correctA = Math.abs(valA - 0.660) < 0.005 || Math.abs(valA - 0.66) < 0.005;
+            const correctB = Math.abs(valB - 337.9) < 1.0 || Math.abs(valB - 338.0) < 1.0;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! The wavelength is exactly 0.660 m, and the speed of sound is 338 m/s.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial Success! " + (correctA ? "Part (a)" : "Part (b)") + " is correct. Check the other calculation.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use formulas: lambda = 2(L2 - L1), and v = f * lambda.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const val = parseFloat(document.getElementById('task2-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // lambda = L = 1.20 m (since 2nd harmonic => 1 wavelength)
+            // v = f * lambda = 80 * 1.20 = 96.0 m/s
+            if (Math.abs(val - 96.0) < 0.5) {
+                msg.textContent = "Correct! The transverse wave speed is exactly 96.0 m/s.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. A string vibrating at its second harmonic has a wavelength equal to its length (lambda = L). Use v = f * lambda.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const valA = parseFloat(document.getElementById('task3a-input').value);
+            const valB = parseFloat(document.getElementById('task3b-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // a) lambda = c / f = 3.00e8 / 2.45e9 = 0.122 m (allowing 0.122, 0.12, or 0.1224)
+            // b) dist = lambda / 2 = 0.061 m (allowing 0.061, 0.06, or 0.0612)
+            const correctA = Math.abs(valA - 0.122) < 0.003 || Math.abs(valA - 0.12) < 0.005;
+            const correctB = Math.abs(valB - 0.061) < 0.002 || Math.abs(valB - 0.06) < 0.005;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! The wavelength is approximately 0.122 m (12.2 cm), and the distance between adjacent antinodes (hot spots) is 0.061 m (6.1 cm). This explains why microwaves have rotating turntables to ensure food cooks evenly!";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = "Partial Success! " + (correctA ? "Part (a)" : "Part (b)") + " is correct. Check your other calculation.";
+                msg.className = "mt-4 font-semibold text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Use formulas: lambda = c / f, and distance = lambda / 2.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        const mcqAnswers = {
+            1: 'B',
+            2: 'A',
+            3: 'B',
+            4: 'B',
+            5: 'A'
+        };
+
+        function checkMCQ(qNum, selected, btnEl) {
+            const feedback = document.getElementById("feedback-" + qNum);
+            const buttons = document.querySelectorAll(".quiz-opt-" + qNum);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Excellent understanding of standing wave nodes and phase properties.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = "Incorrect. The correct answer was option " + mcqAnswers[qNum] + ".";
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-50');
+            });
+            btnEl.classList.add('ring-2', 'ring-purple-500', 'bg-purple-50');
+        }
+
+        // Toggle solution visibility
+        function toggleSolution(solId) {
+            const solEl = document.getElementById(solId);
+            if (solEl) {
+                solEl.classList.toggle('hidden');
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION SEQUENCE
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSupParams();
+            drawSuperposition();
+
+            setHarmonicOrder(1);
+            drawHarmonics();
+
+            updateLabSimulation();
+            drawResonanceLab();
+            recalculateLabRegression();
+
+            window.addEventListener('resize', () => {
+                updateSupParams();
+                updateHarmonicParams();
+                updateLabSimulation();
+            });
+        });
+    </script>
+</body>
+</html>
